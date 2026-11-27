@@ -21,6 +21,7 @@ public class FileCopy {
 		try (InputStream fis = new FileInputStream(source);
 			OutputStream fos = new FileOutputStream(target);
 		) {
+			byte[] dataArr = new byte[128];
 			while (true) {
 //				// 입력 스트림 객체로부터 데이터를 읽어 옴
 //				int data = fis.read();
@@ -28,7 +29,6 @@ public class FileCopy {
 //				// 읽어온 데이터를 출력 스트림 객체로 출력
 //				fos.write(data);
 				
-				byte[] dataArr = new byte[128];
 				int result = fis.read(dataArr);
 				if (result == -1) break;
 				fos.write(dataArr);

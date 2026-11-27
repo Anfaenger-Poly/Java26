@@ -1,10 +1,10 @@
 package textcopy;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import java.io.Reader;
+import java.io.Writer;
 
 public class TextCopy {
 	public static void main(String[] args) {
@@ -15,22 +15,19 @@ public class TextCopy {
 		String source = "textfile.txt";
 		String target = "textfile_copied.txt";
 		
-		try (InputStream fis = new FileInputStream(source);
-			OutputStream fos = new FileOutputStream(target);
+		try (Reader fr = new FileReader(source);
+			Writer fw = new FileWriter(target);
 		) {
+			char[] dataArr = new char[128];
 			while (true) {
-				byte[] dataArr = new byte[128];
-				int result = fis.read(dataArr);
+				int result = fr.read(dataArr);
 				if (result == -1) break;
-				fos.write(dataArr);
+				fw.write(dataArr, 0, result);
 			}
 			
 		} catch (IOException e) {
 			e.printStackTrace();
-		} finally {
-			
-		}
-		
+		} 	
 	}
 	
 }
